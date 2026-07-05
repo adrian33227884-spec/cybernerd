@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSafe Brasil</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+background: linear-gradient(135deg,#021B79,#0575E6,#00A8FF);
+min-height:100vh;
+color:white;
+overflow-x:hidden;
+}
+
+/* HEADER APP */
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 8%;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border-bottom:1px solid rgba(255,255,255,0.15);
+z-index:1000;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:700;
+font-size:18px;
+}
+
+.logo i{
+color:#00E5FF;
+}
+
+/* NAV STYLE APP */
+nav{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+nav button{
+background:transparent;
+border:none;
+color:white;
+font-weight:500;
+cursor:pointer;
+padding:8px 12px;
+border-radius:8px;
+transition:.3s;
+}
+
+nav button:hover{
+background:rgba(255,255,255,0.15);
+color:#00E5FF;
+}
+
+/* SEÇÕES (APP PAGES) */
+.page{
+display:none;
+padding:110px 8% 50px;
+animation:fade .4s ease;
+}
+
+.page.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* DASHBOARD HERO */
+.hero h1{
+font-size:48px;
+margin-bottom:10px;
+}
+
+.hero span{
+color:#00E5FF;
+}
+
+.hero p{
+opacity:.85;
+margin-bottom:30px;
+}
+
+/* GRID CARDS */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.15);
+padding:25px;
+border-radius:18px;
+cursor:pointer;
+transition:.3s;
+backdrop-filter:blur(15px);
+}
+
+.card:hover{
+transform:translateY(-8px);
+background:rgba(255,255,255,0.15);
+}
+
+.card i{
+font-size:35px;
+color:#00E5FF;
+margin-bottom:10px;
+}
+
+/* BOX STYLE */
+.box{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.15);
+padding:18px;
+border-radius:12px;
+margin-bottom:10px;
+transition:.3s;
+}
+
+.box:hover{
+background:rgba(255,255,255,0.12);
+transform:scale(1.01);
+}
+
+/* GERADOR */
+input{
+padding:10px;
+border-radius:8px;
+border:none;
+outline:none;
+width:80px;
+}
+
+button.action{
+padding:10px 15px;
+border:none;
+border-radius:8px;
+background:#00E5FF;
+color:#001b2b;
+font-weight:600;
+cursor:pointer;
+margin-left:10px;
+}
+
+.senha{
+margin-top:20px;
+font-size:22px;
+letter-spacing:2px;
+}
+
+/* QUIZ */
+.quiz{
+max-width:600px;
+margin:auto;
+}
+
+.quiz button{
+display:block;
+width:100%;
+margin:10px 0;
+padding:12px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:500;
+transition:.3s;
+}
+
+.quiz button:hover{
+transform:scale(1.02);
+}
+
+.result{
+margin-top:20px;
+font-size:18px;
+}
+
+/* RESPONSIVO */
+@media(max-width:768px){
+.hero h1{font-size:34px;}
+nav{justify-content:center;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<i class="fa-solid fa-shield-halved"></i>
+CyberSafe Brasil
+</div>
+
+<nav>
+<button onclick="go('home')">Início</button>
+<button onclick="go('cartilha')">Cartilha</button>
+<button onclick="go('gerador')">Gerador</button>
+<button onclick="go('golpes')">Golpes</button>
+<button onclick="go('quiz')">Quiz</button>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page active hero">
+
+<h1>Bem-vindo ao <span>CyberSafe</span></h1>
+<p>Plataforma interativa de treinamento em cibersegurança.</p>
+
+<div class="grid">
+
+<div class="card" onclick="go('cartilha')">
+<i class="fa-solid fa-book"></i>
+<h3>Cartilha</h3>
+</div>
+
+<div class="card" onclick="go('gerador')">
+<i class="fa-solid fa-key"></i>
+<h3>Gerador</h3>
+</div>
+
+<div class="card" onclick="go('golpes')">
+<i class="fa-solid fa-user-secret"></i>
+<h3>Golpes</h3>
+</div>
+
+<div class="card" onclick="go('quiz')">
+<i class="fa-solid fa-graduation-cap"></i>
+<h3>Quiz</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- CARTILHA -->
+<section id="cartilha" class="page">
+<h2>📚 Cartilha Digital</h2><br>
+
+<div class="box">🔒 Senhas seguras</div>
+<div class="box">🎣 Phishing</div>
+<div class="box">💳 Golpe do Pix</div>
+<div class="box">📱 WhatsApp Fake</div>
+<div class="box">🌐 Wi-Fi público</div>
+
+</section>
+
+<!-- GERADOR -->
+<section id="gerador" class="page">
+<h2>🔐 Gerador de Senhas</h2><br>
+
+<label>Qtd:</label>
+<input id="len" type="number" value="12">
+
+<button class="action" onclick="gerar()">Gerar</button>
+
+<div class="senha" id="senha"></div>
+</section>
+
+<!-- GOLPES -->
+<section id="golpes" class="page">
+<h2>🚨 Golpes Virtuais</h2><br>
+
+<div class="box">📱 WhatsApp falso</div>
+<div class="box">💳 Pix fraudulento</div>
+<div class="box">🏦 Banco fake</div>
+<div class="box">📦 Entrega falsa</div>
+
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="page quiz">
+<h2>🧠 Quiz</h2><br>
+
+<p>Uma senha forte deve ter:</p>
+
+<button onclick="responder(true)">Letras, números e símbolos</button>
+<button onclick="responder(false)">Só nome</button>
+
+<div class="result" id="res"></div>
+
+</section>
+
+<script>
+
+/* NAVEGAÇÃO APP STYLE */
+function go(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* GERADOR */
+function gerar(){
+let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
+let len=document.getElementById("len").value;
+let senha="";
+
+for(let i=0;i<len;i++){
+senha+=chars[Math.floor(Math.random()*chars.length)];
+}
+
+document.getElementById("senha").innerText=senha;
+}
+
+/* QUIZ */
+function responder(ok){
+document.getElementById("res").innerText =
+ok ? "✔ Correto! Boa prática de segurança." : "❌ Errado! Isso é inseguro.";
+}
+
+</script>
+
+</body>
+</html>
